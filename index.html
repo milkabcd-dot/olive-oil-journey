@@ -98,8 +98,8 @@ select{font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--li
 <p>משלוח טרי של זיתים הגיע לבית הבד. עליכם להפיק ממנו <b>שמן זית כתית</b> באמצעים <b>מכניים בלבד</b>: בלי תגובה כימית ובלי ממסים.</p>
 <div class="note"><b>רעיון מרכזי:</b> השמן כבר נמצא בתוך תאי הפרי, בטיפות זעירות. ריסוק שובר תאים ומשחרר אותן, ואחר כך מפרידים את השמן מהמים ומהחלקיקים המוצקים.</div>
 <p class="small">הפעילות היא מודל לימודי. ההדמיות והערכים אינם מדידות של בית בד מסוים ואינם מנבאים תפוקה אמיתית.</p>
-<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
-<div class="small" id="ptext">התקדמות: 0 מתוך 7 תחנות</div>
+<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="pbar"><i id="pfill"></i></div>
+<div class="small" id="ptext">התקדמות: 0 מתוך 8 תחנות</div>
 </section>
 
 <div class="tabs" role="tablist" aria-label="תחנות הפעילות" id="tabs">
@@ -326,11 +326,12 @@ select{font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--li
 <script>
 const done=new Set();
 function mark(id){done.add(id);document.getElementById('t-'+id).textContent='✓ '+document.getElementById('t-'+id).textContent.replace('✓ ','');
-const n=done.size;document.getElementById('pfill').style.width=(n*100/7)+'%';document.getElementById('pbar').setAttribute('aria-valuenow',n);
-document.getElementById('ptext').textContent='התקדמות: '+n+' מתוך 7 תחנות'+(n==7?' · כל הכבוד!':'');}
+const T=document.querySelectorAll('.tab').length,n=done.size;document.getElementById('pfill').style.width=(n*100/T)+'%';document.getElementById('pbar').setAttribute('aria-valuenow',n);
+document.getElementById('ptext').textContent='התקדמות: '+n+' מתוך '+T+' תחנות'+(n==T?' · כל הכבוד!':'');}
 const tabs=[...document.querySelectorAll('.tab')];
 function show(id,focus){
  if(!document.getElementById(id))id='s1';
+ if(id==='s8'&&!done.has('s8'))mark('s8');
  document.querySelectorAll('.st').forEach(s=>{const on=s.id===id;s.classList.toggle('on',on);s.hidden=!on});
  tabs.forEach(b=>{const on=b.dataset.t===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.classList.toggle('s',!on);if(on&&focus)b.focus()});
  try{if(location.hash!=='#go-'+id)history.replaceState(null,'','#go-'+id)}catch(e){}
