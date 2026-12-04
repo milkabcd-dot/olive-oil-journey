@@ -82,6 +82,7 @@ select{font:inherit;padding:6px 8px;border-radius:10px;border:1px solid var(--li
 .gloss div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
 .gloss b{color:var(--deep)}
 .labelbox{border:2px dashed var(--line);border-radius:12px;padding:10px 14px;background:var(--card);max-width:440px;margin:12px 0}
+#simCanvas.rectv{border-radius:18px}
 #simCanvas{width:100%;max-width:340px;height:auto;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,#3d5c47 0%,#233a2b 100%);border:4px solid #90a39a}
 .lab{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:flex-start;text-align:right}
 .labcv{flex:1 1 260px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -191,7 +192,7 @@ button[aria-pressed=true].s{background:var(--olive);color:#fff}
 <p><label for="mixSel"><b>תערובת:</b></label><br><select id="mixSel"><option value="olive">עיסת זיתים (שמן, מים ומוצקים)</option><option value="equal">ניסוי ביקורת: שני נוזלים בצפיפות זהה</option></select></p>
 <p><label for="spdSel"><b>מהירות סיבוב:</b></label><br><select id="spdSel"><option value="0">0 סל״ד: כבידה בלבד</option><option value="1000">1,000 סל״ד: מהירות מתונה</option><option value="3500" selected>3,500 סל״ד: מהירות צנטריפוגה גבוהה</option></select></p>
 <div class="ctl" style="justify-content:flex-start"><button id="togBtn">הפעילו סימולציה</button><button class="s" id="rstBtn">איפוס</button></div>
-<div class="note" style="text-align:right"><div id="labStatus" aria-live="polite"></div><div class="prog"><i id="sepBar"></i></div><div class="small">מדד הפרדה: <b id="sepPct">0%</b> · זמן בהדמיה: <b id="labClock">0.0</b> שניות (יחסי, לא זמן אמיתי)</div></div>
+<div class="note" style="text-align:right"><div id="labStatus" aria-live="polite"></div><div class="prog"><i id="sepBar"></i></div><div class="small">התקדמות ההפרדה בהדמיה: <b id="sepPct">0%</b> · זמן בהדמיה: <b id="labClock">0.0</b> שניות (יחסי, לא זמן אמיתי)</div></div>
 </div></div>
 <p class="small">הדמיה איכותית: כמות החלקיקים והזמנים אינם מייצגים תהליך אמיתי.</p>
 </div>
@@ -205,8 +206,9 @@ button[aria-pressed=true].s{background:var(--olive);color:#fff}
 <div class="tile"><span class="tag">תלת־פאזית</span><h3>שלושה זרמים</h3><p><b style="color:var(--gold)">■ שמן</b> · <b style="color:var(--water)">■ מים צמחיים</b> · <b style="color:var(--soil)">■ שאריות מוצקות</b></p><p>במערכות רבות מוסיפים מים לתהליך, ולכן נוצרים יותר שפכים נוזליים.</p></div>
 <div class="tile"><span class="tag">דו־פאזית</span><h3>שמן ושאריות לחות</h3><p><b style="color:var(--gold)">■ שמן</b> · <b style="color:var(--soil)">■ שאריות רטובות (מוצקים + מים)</b></p><p>בדרך כלל נדרשת פחות תוספת מים, אך השאריות לחות יותר וקשות יותר לטיפול.</p></div>
 </div>
+<p class="small">הכמויות והרכב התוצרים משתנים בין בתי בד ובין מערכות: לא כל מערכת תלת־פאזית מוסיפה אותה כמות מים, ולא כל מערכת דו־פאזית פועלת באותו אופן.</p>
 <h3>סימולציה: דקנטר בבית הבד (חתך אורך)</h3>
-<p><b>מהו דקנטר?</b> דקנטר הוא סוג של צנטריפוגה: מכונה אופקית עם תוף מסתובב ובתוכו חילזון, שמפרידה ברציפות רסק זיתים לשמן, מים וגפת לפי צפיפות.</p>
+<p><b>מהו דקנטר?</b> דקנטר הוא סוג של צנטריפוגה: מכונה אופקית עם תוף מסתובב ובתוכו חילזון, שמפרידה ברציפות רסק זיתים לשמן, מים וגפת לפי צפיפות. בחתך האורך רואים את השכבות שנוצרות סביב הציר: השמן הקל קרוב לציר, והגפת הצפופה ליד הדופן. זה שונה מכלי שעומד במנוחה, שבו הכבידה מסדרת את החומרים מלמעלה למטה.</p>
 <div class="viz">
 <div class="note" style="text-align:right"><b>הנחיות להפעלת הסימולציה:</b> 1) בחרו סוג מערכת ומהירות סיבוב. 2) לחצו “הפעילו הזנה וסיבוב” וצפו לאן מגיע כל מרכיב. 3) עקבו אחרי המדדים שמתחת לאיור: דיוק ההפרדה, לחות בשאריות ומילוי המכלים. 4) החליפו בין מערכת תלת־פאזית לדו־פאזית והשוו. כל שינוי בבחירה מאפס את הסימולציה.</div>
 <div class="dctl">
@@ -221,13 +223,13 @@ button[aria-pressed=true].s{background:var(--olive);color:#fff}
 <div><b id="dBadge">מוכן להפעלה</b></div>
 <div id="dStatus" aria-live="polite"></div>
 <div class="gm">
-<div><div class="small">מכל שמן: <b id="pO">0%</b></div><div class="prog"><i id="bO" style="background:#e5b629"></i></div></div>
-<div><div class="small">מכל מים: <b id="pW">0%</b></div><div class="prog"><i id="bW" style="background:#cfc8ad"></i></div></div>
-<div><div class="small">מכל גפת: <b id="pP">0%</b></div><div class="prog"><i id="bP" style="background:#8c6646"></i></div></div>
+<div><div class="small">מילוי מכל שמן: <b id="pO">0%</b></div><div class="prog"><i id="bO" style="background:#e5b629"></i></div></div>
+<div><div class="small">מילוי מכל מים: <b id="pW">0%</b></div><div class="prog"><i id="bW" style="background:#cfc8ad"></i></div></div>
+<div><div class="small">מילוי מכל גפת: <b id="pP">0%</b></div><div class="prog"><i id="bP" style="background:#8c6646"></i></div></div>
 </div>
-<div class="small">דיוק ההפרדה: <b id="dPur">–</b> · לחות בשאריות: <b id="dMoist">–</b> · תוספת מים לתהליך: <b id="dAdd">–</b></div>
+<div class="small">חדות ההפרדה (הנחת המודל): <b id="dPur">–</b> · לחות בשאריות (השוואה איכותית): <b id="dMoist">–</b> · תוספת מים לתהליך (בדרך כלל): <b id="dAdd">–</b></div>
 </div>
-<p class="small">הדמיה איכותית: כמות החלקיקים, הזמנים והאחוזים אינם מדידות אמיתיות, והם נועדו להמחיש מגמות. ההזנה היא קבוצה מוגבלת של חלקיקים, כדי שאפשר יהיה להשוות בין ההרצות.</p>
+<p class="small">הדמיה איכותית: כמות החלקיקים, הזמנים והאחוזים אינם מדידות אמיתיות, והם נועדו להמחיש מגמות. הכמויות והרכב התוצרים משתנים בין בתי בד ובין מערכות. ההזנה היא קבוצה מוגבלת של חלקיקים, כדי שאפשר יהיה להשוות בין ההרצות.</p>
 </div>
 <div id="dq" class="q"></div>
 <div class="note e"><b>הדילמה:</b> צמצום המים מקטין שפכים, אך אינו מבטל את הצורך לטפל בשאריות. לכל שיטה יתרונות ואתגרים סביבתיים.</div>
@@ -262,23 +264,23 @@ button[aria-pressed=true].s{background:var(--olive);color:#fff}
 <b>כבישה קרה (מיצוי קר):</b> הפקה בלי חימום מעבר לסף מוגדר, כדי לשמור על ערכים תזונתיים, נוגדי חמצון, ארומה וטעם. לרוב מדובר בטמפרטורה של עד 27–40°C לכל היותר, ובהגדרה האירופית מותר לכתוב “מיצוי קר” רק מתחת ל־27°C.</div>
 
 <h3>ב · חקר הגרף</h3>
-<p>הגרף שלמטה הוא שרטוט איכותי, ולא מדידות אמיתיות. הוא מראה איך שני דברים משתנים כשמעלים את טמפרטורת העיסה:</p>
+<p>הגרף שלמטה הוא <b>מודל רעיוני</b>, ולא תוצאות של ניסוי או מדידות אמיתיות. צורת העקומות משתנה לפי הזן, הבשלות, זמן הערבול וציוד בית הבד. הוא מראה איך שני דברים משתנים כשמעלים את טמפרטורת העיסה:</p>
 <ul>
 <li><b>הציר האופקי:</b> טמפרטורת העיסה (°C), מ־15 עד 40.</li>
 <li><b>הציר האנכי:</b> רמה יחסית, בלי יחידות.</li>
 <li><b style="color:var(--y)">הקו הירוק:</b> כמה שמן מופק.</li>
 <li><b style="color:var(--r)">הקו האדום:</b> הסיכון לפגיעה בארומה, בטעם ובאיכות.</li>
-<li><b>הקו המקווקו:</b> הסף של 27°C.</li></ul>
+<li><b>הקו המקווקו:</b> 27°C, הסף שמתחתיו מותר לציין “מיצוי קר” (הגדרה לצורך תיוג).</li></ul>
 <h3>סימולציה: גרף הפשרות בין כמות השמן לאיכותו</h3>
 <div class="note"><b>הנחיות להפעלת הסימולציה:</b> גררו את הכפתור העגול על המחוון שנמצא מתחת לגרף. קו אנכי ינוע על הגרף, ובמסגרת שמתחת למחוון תראו מה קורה בטמפרטורה שבחרתם. אחר כך ענו על השאלות.</div>
 <div class="viz">
 <svg viewBox="0 0 460 280" role="img" aria-label="גרף איכותי: הציר האופקי הוא טמפרטורת העיסה והציר האנכי הוא רמה יחסית. נפח השמן עולה מעט ומתייצב, וסיכון הפגיעה באיכות עולה בחדות">
-<line x1="70" y1="230" x2="440" y2="230" stroke="currentColor" stroke-width="2"/><line x1="70" y1="230" x2="70" y2="20" stroke="currentColor" stroke-width="2"/><g font-size="11" fill="currentColor" text-anchor="end"><text x="64" y="54">גבוהה</text><text x="64" y="138">בינונית</text><text x="64" y="214">נמוכה</text></g><text transform="translate(13,125) rotate(-90)" text-anchor="middle" font-size="13" fill="currentColor">רמה יחסית (ללא יחידות)</text>
+<line x1="70" y1="230" x2="440" y2="230" stroke="currentColor" stroke-width="2"/><line x1="70" y1="230" x2="70" y2="20" stroke="currentColor" stroke-width="2"/><g font-size="11" fill="currentColor" text-anchor="start"><text x="64" y="54">גבוהה</text><text x="64" y="138">בינונית</text><text x="64" y="214">נמוכה</text></g><text transform="translate(13,125) rotate(-90)" text-anchor="middle" font-size="13" fill="currentColor">רמה יחסית (ללא יחידות)</text>
 <g id="ticks"></g>
 <line id="l27" stroke="#999" stroke-dasharray="5 4"/><text id="t27" font-size="12" fill="currentColor" text-anchor="middle"></text>
 <polyline id="cy" fill="none" stroke="var(--y)" stroke-width="3.5"/><polyline id="cr" fill="none" stroke="var(--r)" stroke-width="3.5"/>
 <line id="cur" stroke="var(--olive)" stroke-width="2"/><circle id="dy" r="6" fill="var(--y)"/><circle id="dr" r="6" fill="var(--r)"/>
-<text x="255" y="270" text-anchor="middle" font-size="13" fill="currentColor">טמפרטורת העיסה (°C)</text>
+<text x="438" y="12" text-anchor="start" font-size="10" fill="currentColor" opacity=".85">מודל רעיוני, לא נתונים מדודים</text><text x="255" y="270" text-anchor="middle" font-size="13" fill="currentColor">טמפרטורת העיסה (°C)</text>
 </svg>
 <div class="leg"><span style="color:var(--y)">━ נפח השמן שמופק</span><span style="color:var(--r)">━ סיכון לפגיעה בארומה ובאיכות</span></div>
 <div class="ctl"><label>טמפרטורה: <output id="ot">24°C</output> <input type="range" id="rt" min="15" max="40" value="24" aria-label="טמפרטורה"></label></div>
@@ -402,10 +404,9 @@ function drawDrops(){const t=+document.getElementById('r-time').value,s=t<34?1:t
  for(let g=0;g<N;g+=s){const grp=drops.slice(g,g+s),cx=grp.reduce((a,d)=>a+d.x,0)/s,cy=grp.reduce((a,d)=>a+d.y,0)/s,r=7*Math.sqrt(s);
   grp.forEach((d,k)=>{const lead=k===0;d.c.setAttribute('cx',cx);d.c.setAttribute('cy',cy);d.c.setAttribute('r',lead?r:0);d.c.style.opacity=lead?1:0})}}
 function tempMsg(){const T=+document.getElementById('r-temp').value,m=document.getElementById('tempmsg'),o=document.getElementById('o-temp');
- o.textContent=T+'°C';m.className='note '+(T<27?'':T<=33?'w':'w');
- m.innerHTML=T<27?'<b>מתחת ל־27°C:</b> בתחום שמאפשר הצהרת “מיצוי קר” באיחוד האירופי. הארומה נשמרת יחסית, אך השמן צמיג יותר וההפרדה איטית יותר.'
- :T<=33?'<b>27–33°C:</b> השמן פחות צמיג וההפרדה קלה יותר, אך אי אפשר לציין “מיצוי קר”. השמן עדיין יכול להיות כתית.'
- :'<b>מעל 33°C:</b> גובר הסיכון לאובדן ארומה ורכיבים רגישים ולחמצון, גם אם נפח השמן עולה מעט.'}
+ o.textContent=T+'°C';m.className='note'+(T<27?'':' w');
+ m.innerHTML=T<27?'<b>מתחת ל־27°C:</b> בטווח שמאפשר לציין “מיצוי קר” באיחוד האירופי. הארומה נשמרת יחסית, אך השמן צמיג יותר וההפרדה איטית יותר.'
+ :'<b>27°C ומעלה:</b> אי אפשר לציין “מיצוי קר”. השמן פחות צמיג וההפרדה קלה יותר, אבל ככל שהטמפרטורה עולה גדל הסיכון לפגיעה בארומה וברכיבים רגישים לחום. 27°C הוא סף של תיוג, ולא נקודה שבה השמן נפגע פתאום.'}
 ['r-time','r-temp'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{drawDrops();tempMsg();mark('s2')}));
 drawDrops();tempMsg();done.delete('s2');
 
@@ -453,15 +454,15 @@ function update(dt){const rpm=+rpmSel.value,f=rpm/3500;phase+=f*8*dt;if(!run)ret
  ui()}
 function ui(){const rpm=+rpmSel.value,t3=th3(),b=$('dBadge');
  [['O','oil'],['W','water'],['P','pomace']].forEach(([a,k])=>{const v=Math.round(Math.min(1,tot(k)/CAP[k])*100);$('p'+a).textContent=v+'%';$('b'+a).style.width=v+'%'});
- $('dPur').textContent=stats.all?Math.round(stats.ok/stats.all*100)+'%':'–';
- const pw=tank.pomace.w,ps=tank.pomace.s;$('dMoist').textContent=pw+ps?Math.round(pw/(pw+ps)*100)+'%':'–';
- $('dAdd').textContent=t3?'גבוהה (מוסיפים מים לתהליך)':'נמוכה';
+ $('dPur').textContent=rpm===0?'אין הפרדה יעילה':rpm===1500?'פחות חדה':'חדה';
+ const pw=tank.pomace.w,ps=tank.pomace.s;$('dMoist').textContent=pw+ps?(pw/(pw+ps)<.3?'נמוכה יחסית':'גבוהה יותר'):'–';
+ $('dAdd').textContent=t3?'גבוהה יותר (מוסיפים מים)':'נמוכה יותר';
  let m,bd;
  if(done){bd='ההזנה הסתיימה';m=t3?'ההפרדה הושלמה: שמן, מים וגפת הגיעו לשלושה מכלים. השוו עם המערכת הדו־פאזית.':'ההפרדה הושלמה: השמן במכל נפרד, והמים יצאו יחד עם הגפת, ולכן השאריות לחות יותר.'}
  else if(!run&&!spawned){bd='מוכן להפעלה';m='לחצו על “הפעילו הזנה וסיבוב” כדי להזין רסק זיתים ולראות לאן מגיע כל מרכיב.'}
  else if(!run){bd='מושהה';m='הסימולציה מושהית.'}
  else if(rpm===0){bd='0 סל״ד: אין הפרדה יעילה';m='בלי סיבוב, ההפרדה נשענת על הכבידה בלבד. היא איטית מאוד ואינה מספיקה לתהליך רציף, ולכן הרסק מצטבר בתחתית התוף ואינו מגיע למכלים.'}
- else if(rpm===1500){bd='1,500 סל״ד: הפרדה חלקית';m='השכבות פחות חדות. חלק מהשמן יוצא עם המים, ולכן דיוק ההפרדה נמוך יותר ומאבדים שמן.'}
+ else if(rpm===1500){bd='1,500 סל״ד: הפרדה חלקית';m='הנחת המודל: בסיבוב איטי ההפרדה פחות חדה, וחלק מהשמן עלול לצאת עם המים או עם הגפת. בפועל התוצאה תלויה גם בגודל התוף, בקצב ההזנה, בצמיגות ובהפרש המהירויות בין התוף לחילזון.'}
  else{bd='3,500 סל״ד: הפרדה טובה';m=t3?'הגפת נדחקת לדופן ונגרפת שמאלה על ידי החילזון, המים נאספים בשכבת הביניים, והשמן הקל נשאר קרוב לציר ויוצא בנפרד.':'הגפת והמים נגרפים יחד שמאלה, והשמן הקל יוצא בנפרד קרוב לציר.'}
  b.textContent=bd;$('dStatus').textContent=m}
 function poly(f0,f1,col){const xs=[g.cl,g.ce,g.cr],top=xs.map(x=>[x,g.ay-f1*wall(x)]),bot=xs.map(x=>[x,g.ay-f0*wall(x)]);
@@ -508,30 +509,31 @@ const $=id=>document.getElementById(id),cv=$('simCanvas'),ctx=cv.getContext('2d'
 const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=cv.height=S*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
 const mix=$('mixSel'),spd=$('spdSel'),tog=$('togBtn'),rst=$('rstBtn'),stat=$('labStatus'),bar=$('sepBar'),pct=$('sepPct'),leg=$('labLeg'),clock=$('labClock'),cap=$('viewCap');
 const COL={o:'#e5b629',w:'#d8d2bd',s:'#8c6646',a:'#8e7cc3',b:'#3fb6a8'};
-const RB={o:[14,54],w:[66,102],s:[114,136]},GB={o:[-100,-50],w:[-38,20],s:[38,100]},DUR={0:14,1000:4.5,3500:1.6};
+const RB={o:[14,54],w:[66,102],s:[114,136]},GB={o:[-118,-48],w:[-34,38],s:[50,118]},RW=90,RH=130,DUR={0:14,1000:4.5,3500:1.6};
 const LEG={olive:[['o','שמן (צהוב, צפיפות כ־0.91)'],['w','מים צמחיים (לבן מלוכלך, כ־1.0)'],['s','חלקיקים מוצקים (חום, כ־1.2)']],equal:[['a','נוזל א׳ (סגול, צפיפות 1.0)'],['b','נוזל ב׳ (טורקיז, צפיפות 1.0)']]};
 let run=false,done=false,sep=0,t=0,ang=0,P=[],last=0;
 const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function make(){const types=mix.value==='equal'?['a','b']:['o','w','s'];P=[];
  for(let i=0;i<72;i++){const k=types[i%types.length],r=Math.sqrt(Math.random())*(R-22)+8,a=Math.random()*6.283;
-  P.push({k,r0:r,a,x0:Math.cos(a)*r,y0:Math.sin(a)*r,u:Math.random(),rad:k==='s'?7:6})}
+  P.push({k,r0:r,a,x0:Math.cos(a)*r,y0:Math.sin(a)*r,rx:(Math.random()*2-1)*(RW-4),ry:(Math.random()*2-1)*(RH-8),u:Math.random(),rad:k==='s'?7:6})}
  leg.innerHTML=LEG[mix.value].map(([k,t])=>'<span><i class="sw" style="background:'+COL[k]+'"></i> '+t+'</span>').join('')}
 function pos(p,e){const rpm=+spd.value,eq=mix.value==='equal';
- if(rpm===0){if(eq)return[p.x0,p.y0];const ty=GB[p.k][0]+p.u*(GB[p.k][1]-GB[p.k][0]),hw=Math.sqrt(Math.max(0,R*R-ty*ty))-12,tx=p.x0/(R-10)*hw;return[p.x0+(tx-p.x0)*e,p.y0+(ty-p.y0)*e]}
+ if(rpm===0){if(eq)return[p.rx,p.ry];const ty=GB[p.k][0]+p.u*(GB[p.k][1]-GB[p.k][0]);return[p.rx,p.ry+(ty-p.ry)*e]}
  const r=eq?p.r0:p.r0+(RB[p.k][0]+p.u*(RB[p.k][1]-RB[p.k][0])-p.r0)*e,a=p.a+ang;return[Math.cos(a)*r,Math.sin(a)*r]}
 function draw(){ctx.clearRect(0,0,S,S);const rpm=+spd.value,olive=mix.value==='olive';
+ if(rpm===0){ctx.save();ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=3;ctx.fillStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.moveTo(cx-RW-8,cy-RH-8);ctx.lineTo(cx-RW-8,cy+RH-10);ctx.arcTo(cx-RW-8,cy+RH+8,cx-RW+10,cy+RH+8,18);ctx.lineTo(cx+RW-10,cy+RH+8);ctx.arcTo(cx+RW+8,cy+RH+8,cx+RW+8,cy+RH-10,18);ctx.lineTo(cx+RW+8,cy-RH-8);ctx.fill();ctx.stroke();ctx.restore()}
  ctx.save();ctx.strokeStyle='rgba(255,255,255,.22)';ctx.setLineDash([4,4]);ctx.lineWidth=1;
- if(olive){if(rpm===0){[-44,29].forEach(y=>{const hw=Math.sqrt(R*R-y*y);ctx.beginPath();ctx.moveTo(cx-hw,cy+y);ctx.lineTo(cx+hw,cy+y);ctx.stroke()})}
+ if(olive){if(rpm===0){[-41,44].forEach(y=>{ctx.beginPath();ctx.moveTo(cx-RW-8,cy+y);ctx.lineTo(cx+RW+8,cy+y);ctx.stroke()})}
   else{[60,108].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,r,0,6.283);ctx.stroke()})}}
  ctx.restore();
  if(rpm>0){ctx.save();ctx.translate(cx,cy);ctx.rotate(ang);ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=2;for(let i=0;i<4;i++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(R,0);ctx.stroke()}ctx.restore();
   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.arc(cx,cy,4,0,6.283);ctx.fill()}
- else{ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('↓ כבידה',cx,S-10)}
+ else{ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='13px sans-serif';ctx.textAlign='center';ctx.fillText('↓ כבידה',cx,S-6)}
  const e=ease(sep);
  P.forEach(p=>{const[x,y]=pos(p,e);ctx.beginPath();ctx.arc(cx+x,cy+y,p.rad,0,6.283);ctx.fillStyle=COL[p.k];ctx.fill();ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=1;ctx.stroke()})}
 function ui(){const rpm=+spd.value,eq=mix.value==='equal',p=Math.round(sep*100);
  bar.style.width=p+'%';pct.textContent=p+'%';clock.textContent=t.toFixed(1);
- cap.textContent=rpm===0?'מבט מהצד: כוח הכבידה מסדר שכבות, שמן למעלה ומוצקים למטה.':'מבט מלמעלה על חתך של מכל מסתובב: הציר במרכז והדופן בקצה.';
+ cv.classList.toggle('rectv',rpm===0);cap.textContent=rpm===0?'מבט מהצד על כלי במנוחה: כוח הכבידה מסדר שכבות, שמן למעלה ומוצקים למטה.':'מבט מלמעלה על חתך של מכל מסתובב: הציר במרכז והדופן בקצה.';
  let m;
  if(done&&eq)m='הסימולציה הסתיימה: אין הפרדה לשכבות, כי אין הבדל בצפיפות בין הנוזלים.';
  else if(done)m=rpm===0?'ההפרדה בכבידה הושלמה: שמן למעלה, מים באמצע, מוצקים למטה.':'ההפרדה הושלמה: מוצקים בדופן החיצונית, מים באמצע ושמן קרוב לציר.';
@@ -582,7 +584,7 @@ document.getElementById('m3btn').onclick=()=>{let ok=0;
 Q.dq=[
 ['מדוע פתח הניקוז של השמן ממוקם קרוב לציר הסיבוב?',['כי השמן הוא הרכיב בעל הצפיפות הנמוכה ביותר, והרכיבים הצפופים נדחקים לדופן','כי השמן הוא הרכיב הצפוף ביותר ולכן נמשך למרכז','כי הרסק נכנס מצינור ההזנה שבמרכז'],0,'הרכיב הצפוף נדחק אל הדופן החיצונית, והרכיב הקל נשאר קרוב לציר.'],
 ['מהו תפקידו של החילזון הפנימי?',['לגרוף את הגפת שהצטברה ליד הדופן ולהוביל אותה אל פתח הניקוז','לערבב מחדש את השמן והמים','לחמם את העיסה'],0,'החילזון מסתובב מעט אחרת מהתוף, ודוחף את הגפת הכבדה אל קצה הקונוס.'],
-['מה קרה לדיוק ההפרדה ב־1,500 סל״ד לעומת 3,500 סל״ד?',['הוא נמוך יותר: חלק מהשמן והמים הגיעו למכל הלא נכון','הוא זהה בשתי המהירויות','הוא גבוה יותר במהירות האיטית'],0,'בסיבוב איטי יש פחות תאוצה, ההפרדה פחות חדה, ומאבדים שמן.'],
+['מדוע סיבוב מהיר יותר של התוף מקדם את ההפרדה?',['הוא יוצר תאוצה גדולה יותר, ולכן הבדלי הצפיפות משפיעים חזק יותר','הוא מחמם את העיסה','הוא הופך את המים לשמן'],0,'תאוצה גדולה יותר מגדילה את הכוח שפועל על הרכיבים לפי צפיפותם, ולכן ההפרדה מהירה ויעילה יותר.'],
 ['מה השתנה בשאריות כשעוברים ממערכת תלת־פאזית לדו־פאזית?',['הן לחות יותר, כי המים יוצאים יחד עם הגפת','הן יבשות יותר, כי אין בהן מים','אין שינוי בשאריות'],0,'בדו־פאזית אין זרם נפרד של מים, ולכן הגפת רטובה וקשה יותר לטיפול.']];
 Q.labq=[
 ['מה יקרה אם נפעיל צנטריפוגה ב־3,500 סל״ד על שני נוזלים בעלי צפיפות זהה? (רמז: נסו את ניסוי הביקורת)',['הם לא ייפרדו, כי צנטריפוגה מאיצה הפרדה שמבוססת על הבדל בצפיפות','הם ייפרדו מהר מאוד, כי סיבוב מהיר מפריד כל תערובת','הנוזל הכהה יותר תמיד יעוף למרכז הסיבוב'],0,'צנטריפוגה מאיצה הפרדה רק כשיש הבדל בצפיפות בין הרכיבים.'],
@@ -596,7 +598,7 @@ Q.tq=[
 Q.gq=[
 ['מה מוצג בציר האופקי של הגרף?',['טמפרטורת העיסה','זמן הערבול','כמות הזיתים'],0,'הציר האופקי הוא טמפרטורת העיסה (°C), המשתנה שאנחנו משנים.'],
 ['מה מתואר בקו הירוק?',['כמה שמן מופק','הסיכון לפגיעה באיכות','מחיר השמן'],0,'הקו הירוק מראה את נפח השמן שמופק: ככל שהעיסה חמה יותר מופק יותר שמן, אך העלייה מתמתנת.'],
-['מה קורה לקו האדום (הסיכון לאיכות) מעל כ־27°C?',['הוא מתחיל לעלות בחדות','הוא יורד','הוא נשאר קבוע'],0,'מעל הסף הסיכון לפגיעה בארומה ובטעם עולה מהר.'],
+['מה קורה לקו האדום (הסיכון לאיכות) ככל שהטמפרטורה עולה?',['הוא עולה, ובמודל עולה מהר יותר בטמפרטורות הגבוהות','הוא יורד','הוא נשאר קבוע'],0,'במודל הסיכון לפגיעה בארומה ובטעם גדל עם הטמפרטורה. הסף של 27°C הוא הגדרה לתיוג “מיצוי קר”, ולא נקודה שבה השמן נפגע פתאום.'],
 ['איזו מסקנה נתמכת בגרף?',['חימום מעלה מעט את נפח השמן, אך מעל טווח מסוים הסיכון לאיכות גדל מהר יותר, ולכן יש פשרה','חימום תמיד משפר גם את הנפח וגם את האיכות','הטמפרטורה לא משפיעה על השמן'],0,'זו הפשרה של בית הבד: יותר שמן מול איכות גבוהה.']];
 build('q3','s3');build('q4','s4');build('q5','s5');build('gq','s6');build('tq','s7');build('labq','s3');build('dq','s4');
 
@@ -625,13 +627,13 @@ const pts=f=>{let s='';for(let t=15;t<=40;t+=.5)s+=X(t).toFixed(1)+','+Y(f(t)).t
 document.getElementById('cy').setAttribute('points',pts(fy));document.getElementById('cr').setAttribute('points',pts(fr));
 const tk=document.getElementById('ticks');[15,20,25,30,35,40].forEach(t=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',X(t));e.setAttribute('y',246);e.setAttribute('text-anchor','middle');e.setAttribute('font-size','12');e.setAttribute('fill','currentColor');e.textContent=t;tk.appendChild(e)});
 const l=document.getElementById('l27');[['x1',X(27)],['x2',X(27)],['y1',30],['y2',230]].forEach(([a,v])=>l.setAttribute(a,v));
-const t27=document.getElementById('t27');t27.setAttribute('x',X(27));t27.setAttribute('y',24);t27.textContent='27°C';
+const t27=document.getElementById('t27');t27.setAttribute('x',X(27));t27.setAttribute('y',24);t27.textContent='27°C (סף תיוג)';
 function upd(){const t=+document.getElementById('rt').value,y=fy(t),r=fr(t);
  document.getElementById('ot').textContent=t+'°C';
  const c=document.getElementById('cur');[['x1',X(t)],['x2',X(t)],['y1',30],['y2',230]].forEach(([a,v])=>c.setAttribute(a,v));
  [['dy',y],['dr',r]].forEach(([id,v])=>{const d=document.getElementById(id);d.setAttribute('cx',X(t));d.setAttribute('cy',Y(v))});
  const lv=v=>v<.4?'נמוכה':v<.7?'בינונית':'גבוהה';
- document.getElementById('read').innerHTML='ב־'+t+'°C: רמת נפח השמן <b>'+lv(y)+'</b>, וסיכון לפגיעה באיכות <b>'+lv(r)+'</b>. '+(t<27?'אפשר לציין “מיצוי קר” (מתחת ל־27°C).':'מעל 27°C: אי אפשר לציין “מיצוי קר”.')+(t>=27?' שימו לב שהעקומה האדומה מתחילה לטפס בחדות.':'');}
+ document.getElementById('read').innerHTML='ב־'+t+'°C: רמת נפח השמן <b>'+lv(y)+'</b>, וסיכון לפגיעה באיכות <b>'+lv(r)+'</b>. '+(t<27?'אפשר לציין “מיצוי קר” (מתחת ל־27°C).':'מעל 27°C: אי אפשר לציין “מיצוי קר”.')+(t>=27?' זהו סף של תיוג, ולא נקודה שבה האיכות נפגעת פתאום.':'');}
 document.getElementById('rt').addEventListener('input',upd);upd();
 
 const Q=[
